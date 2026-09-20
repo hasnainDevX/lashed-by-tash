@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import bgImage from "../asset-compresseds/image6.jpeg";
+import bgImage from "../assets-compressed/image6.jpeg";
 import logo from "../assets-compressed/tlogo2.png";
 import CircularText from "./CircularText";
 import MobileNav from "./MobileNav";
