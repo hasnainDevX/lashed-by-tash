@@ -9,46 +9,35 @@ html, body {
   --color-olive: #5C6B2E;
   --color-gold: #A88B3F;
   --color-bone: #FAF9F5;
-  --font-serif: 'Cormorant', serif;
-  --font-sans: 'General Sans', sans-serif;
+  --font-sans: var(--font-general-sans), sans-serif;
+  --font-serif: var(--font-cormorant), serif;
 }
 
-@font-face {
-  font-family: 'General Sans';
-  src: url('/fonts/GeneralSans-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'General Sans';
-  src: url('/fonts/GeneralSans-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Firefox */
 html {
   scrollbar-width: thin;
   scrollbar-color: #5C6B2E #141C19;
 }
 
-/* Chrome, Edge, Safari */
 ::-webkit-scrollbar {
   width: 10px;
 }
+
 ::-webkit-scrollbar-track {
   background: #141C19;
 }
+
 ::-webkit-scrollbar-thumb {
   background-color: #5C6B2E;
   border: 2px solid #141C19;
 }
 
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-33.333%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.333%);
+  }
 }
 .animate-marquee {
   animation: marquee 25s linear infinite;
@@ -59,15 +48,7 @@ html {
 }
 
 @keyframes scroll {
-  to { transform: translate(calc(-50% - 0.5rem)); }
-}
-
-@keyframes circular-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-.animate-circular-spin {
-  animation-name: circular-spin;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+  to {
+    transform: translate(calc(-50% - 0.5rem));
+  }
 }

@@ -1,6 +1,24 @@
 import "./globals.css";
+import localFont from "next/font/local";
 import { Cormorant } from "next/font/google";
 import Script from "next/script";
+
+const generalSans = localFont({
+  src: [
+    {
+      path: "./assets/fonts/GeneralSans-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./assets/fonts/GeneralSans-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
+  variable: "--font-general-sans",
+  display: "swap",
+});
 
 const cormorant = Cormorant({
   subsets: ["latin"],
@@ -11,8 +29,6 @@ const cormorant = Cormorant({
 });
 
 export const metadata = {
-  // TODO: swap for your real custom domain once it's connected —
-  // this MUST be an absolute URL or canonical tags stay broken sitewide
   metadataBase: new URL("https://lashed-by-tash.vercel.app"),
   title: "Lashed by Tash | Certified Lash Extensions in Steinbach, MB",
   description:
@@ -24,8 +40,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={cormorant.variable}>
-      <body>
+    <html
+      lang="en"
+      className={`${generalSans.variable} ${cormorant.variable}`}
+    >
+      <body suppressHydrationWarning>
         {children}
         <Script
           src="https://elfsightcdn.com/platform.js"
