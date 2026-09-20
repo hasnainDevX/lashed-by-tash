@@ -1,8 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import classicImg from "../assets/image6.jpeg";
-import wetSetImg from "../assets/image7.jpeg";
-import yyImg from "../assets/image8.jpeg";
+import classicImg from "../assets-compressed/image6.jpeg";
+import wetSetImg from "../assets-compressed/image7.jpeg";
+import yyImg from "../assets-compressed/image8.jpeg";
+import heart from "../assets-compressed/heartelem.png";
+import lashes from "../assets-compressed/lashes.png";
 
 const BOOKING_PATH = "/booking";
 
@@ -63,19 +65,28 @@ const TIERS = [
 
 export default function Pricing() {
   return (
-    <section className="bg-bone px-6 py-24 md:py-32">
+    <section className="bg-bone px-6 py-24 md:py-32 relative">
+      <Image
+        src={heart}
+        alt="Lash extensions"
+        className="absolute z-2 left-0 md:left-6 md:top-4 -top-2 md:w-32 w-20 opacity-50 -rotate-12 h-auto"
+      />
+
+      <Image
+        src={lashes}
+        alt="Lash extensions"
+        className="absolute z-2 right-0 md:right-6 md:top-4 -top-2 opacity-50 md:w-32 w-20 rotate-12 h-auto"
+      />
       <div className="mx-auto max-w-6xl">
-        <div className="mb-16 flex items-center justify-center gap-6 text-center md:mb-20">
-          <span className="h-px flex-1 bg-gunmetal/20" />
+        <div className="mb-8 flex items-center justify-center gap-6 text-center md:mb-12">
           <h2 className="font-serif text-4xl font-light tracking-wide text-gunmetal md:text-6xl uppercase">
             Lash Menu
           </h2>
-          <span className="h-px flex-1 bg-gunmetal/20" />
         </div>
 
         <p className="mx-auto mb-16 max-w-xl text-center font-sans text-base text-gunmetal/70 md:mb-24">
-          Every set is applied lash-by-lash and tailored to your natural
-          lash line. Fills require 40% or more retention to qualify.
+          Every set is applied lash-by-lash and tailored to your natural lash
+          line. Fills require 40% or more retention to qualify.
         </p>
 
         <div className="grid gap-10 md:grid-cols-3 md:gap-8">
@@ -87,7 +98,7 @@ export default function Pricing() {
               } bg-bone`}
             >
               {tier.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-olive px-4 py-1 font-sans text-xs tracking-wide text-bone">
+                <span className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 bg-olive px-4 py-1 font-sans text-xs tracking-wide text-bone">
                   Most Requested
                 </span>
               )}
@@ -158,7 +169,8 @@ export default function Pricing() {
             Still Unsure Which Set Is Right?
           </h3>
           <p className="font-sans text-sm text-gunmetal/70 max-w-sm">
-            Fill out the contact form and I will get back to you with a personalized recommendation.
+            Fill out the contact form and I will get back to you with a
+            personalized recommendation.
           </p>
         </div>
 

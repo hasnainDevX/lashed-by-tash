@@ -6,10 +6,10 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import beforeImg from "../assets/before.png";
-import afterImg from "../assets/after.png";
-import lashes from "../assets/lashes.png";
-import heart from "../assets/heartelem.png";
+import beforeImg from "../assets-compressed/before.png";
+import afterImg from "../assets-compressed/after.png";
+import lashes from "../assets-compressed/lashes.png";
+import heart from "../assets-compressed/heartelem.png"
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,17 +22,19 @@ const BeforeAfter = () => {
   const containerRef = useRef(null);
   const [position, setPosition] = useState(50);
   const isDragging = useRef(false);
+  const cachedRect = useRef(null);
 
   const updatePosition = useCallback((clientX) => {
-    if (!containerRef.current || clientX == null) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const pct = Math.min(100, Math.max(0, (x / rect.width) * 100));
+    if (!cachedRect.current || clientX == null) return;
+    const x = clientX - cachedRect.current.left;
+    const pct = Math.min(100, Math.max(0, (x / cachedRect.current.width) * 100));
     setPosition(pct);
   }, []);
 
   const handlePointerDown = (e) => {
     isDragging.current = true;
+    // measure once per drag, not on every move — avoids a forced reflow on every mousemove/touchmove
+    cachedRect.current = containerRef.current?.getBoundingClientRect() ?? null;
     updatePosition(e.clientX ?? e.touches?.[0]?.clientX);
   };
 
@@ -46,6 +48,7 @@ const BeforeAfter = () => {
   };
 
   useEffect(() => {
+    // fades heading, paragraph and cta up together when scrolled into view, only plays once
     const ctx = gsap.context(() => {
       gsap.from([headingRef.current, paraRef.current, ctaRef.current], {
         opacity: 0,
@@ -76,18 +79,16 @@ const BeforeAfter = () => {
       />
       <Image
         src={lashes}
-        alt="Lash extensions"
-        width={128}
-        height={128}
-        className="absolute z-2 left-0 md:left-12 md:top-24 -top-2 w-32 h-auto opacity-50 -rotate-12"
+        alt=""
+        className="absolute z-2 left-0 md:left-12 md:top-24 -top-2 w-32 opacity-50 -rotate-12"
+        style={{ height: "auto" }}
       />
 
       <Image
         src={heart}
-        alt="Lash extensions"
-        width={128}
-        height={128}
-        className="absolute z-2 right-0 md:right-12 md:top-24 -top-2 opacity-50 w-32 h-auto rotate-12"
+        alt=""
+        className="absolute z-2 right-0 md:right-12 md:top-24 -top-2 opacity-50 w-32 rotate-12"
+        style={{ height: "auto" }}
       />
 
       <div className="relative mx-auto max-w-6xl px-6 text-center">
@@ -114,26 +115,28 @@ const BeforeAfter = () => {
         onTouchMove={handlePointerMove}
         onTouchEnd={stopDragging}
         style={{ touchAction: "none" }}
-        className="relative z-2 mx-auto mt-12 aspect-[4/5] w-[80%] md:w-full max-w-3xl select-none overflow-hidden md:mt-16 md:aspect-[16/9]"
+        className="relative z-2 mx-auto mt-12 aspect-[4/5] w-[80%] md:w-full max-w-3xl select-none overflow-hidden md:mt-16 md:aspect-[16/9] "
       >
         <Image
           src={afterImg}
           alt="After lash set"
           fill
-          draggable={false}
-          sizes="(min-width: 768px) 768px, 80vw"
+          sizes="(max-width: 768px) 80vw, 768px"
           className="object-cover"
         />
 
-        <Image
-          src={beforeImg}
-          alt="Before lash set"
-          fill
-          draggable={false}
-          sizes="(min-width: 768px) 768px, 80vw"
-          className="object-cover"
+        <div
+          className="absolute inset-0 overflow-hidden"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
-        />
+        >
+          <Image
+            src={beforeImg}
+            alt="Before lash set"
+            fill
+            sizes="(max-width: 768px) 80vw, 768px"
+            className="object-cover"
+          />
+        </div>
 
         <span className="absolute bottom-4 left-4 font-sans text-xs uppercase tracking-[0.2em] text-bone/90">
           Before

@@ -1,11 +1,6 @@
 import dynamic from "next/dynamic";
-import BeforeAfter from "./components/BeforeAfter";
-import FAQ from "./components/FAQ";
-import FinalCTA from "./components/FinalCta";
-import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
-import MeetTash from "./components/MeetTash";
 import Services from "./components/Services";
 
 export const metadata = {
@@ -26,11 +21,19 @@ export const metadata = {
 
 // Code-split below-the-fold sections, but keep them server-rendered
 // (default ssr: true) so their content is in the initial HTML for SEO.
+// Everything here uses GSAP + client hooks, so it all carries real JS
+// cost — worth splitting even MeetTash, since Hero is min-h-screen and
+// pushes it below the fold on first paint anyway.
+const MeetTash = dynamic(() => import("./components/MeetTash"));
 const Gallery = dynamic(() => import("./components/Gallery"));
 const TestimonialsMarquee = dynamic(() =>
   import("./components/TestimonialsMarquee")
 );
+const BeforeAfter = dynamic(() => import("./components/BeforeAfter"));
+const FAQ = dynamic(() => import("./components/FAQ"));
+const FinalCTA = dynamic(() => import("./components/FinalCta"));
 const InstagramFeed = dynamic(() => import("./components/InstagramFeed"));
+const Footer = dynamic(() => import("./components/Footer"));
 
 export default function Home() {
   return (

@@ -1,15 +1,9 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import logo from "../assets/tlogo.png";
-import lashesIcon from "../assets/lashes.png";
-
-gsap.registerPlugin(ScrollTrigger);
+import logo from "../assets-compressed/tlogo.png";
+import lashesIcon from "../assets-compressed/lashes.png";
+import NewsletterForm from "./NewsletterForm";
 
 const InstagramIcon = ({ className }) => (
   <svg
@@ -37,39 +31,8 @@ const links = [
 ];
 
 const Footer = () => {
-  const footerRef = useRef(null);
-  const navListRef = useRef(null);
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    // Connect Mailchimp / Formspree / Kit here later.
-  };
-
-  useEffect(() => {
-    // nav links fade up one by one when the footer scrolls into view, only plays once
-    const ctx = gsap.context(() => {
-      gsap.from(navListRef.current.children, {
-        opacity: 0,
-        y: 12,
-        duration: 0.6,
-        ease: "power2.out",
-        stagger: 0.08,
-        scrollTrigger: {
-          trigger: footerRef.current,
-          start: "top 90%",
-          once: true,
-        },
-      });
-    }, footerRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <footer
-      ref={footerRef}
-      className="relative overflow-hidden bg-bone text-gunmetal border-t border-gunmetal/20"
-    >
+    <footer className="relative overflow-hidden bg-bone text-gunmetal border-t border-gunmetal/20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -110,7 +73,7 @@ const Footer = () => {
               Explore
             </p>
 
-            <ul ref={navListRef} className="mt-5 space-y-3">
+            <ul className="mt-5 space-y-3">
               {links.map((link) => (
                 <li key={link.label}>
                   <Link
@@ -165,26 +128,7 @@ const Footer = () => {
               Appointment openings, lash tips, and occasional updates.
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-5 space-y-3">
-              <label className="sr-only" htmlFor="footer-email">
-                Email address
-              </label>
-
-              <input
-                id="footer-email"
-                type="email"
-                required
-                placeholder="Email address"
-                className="h-12 w-full border border-olive/20 bg-bone px-4 font-sans text-sm outline-none transition-colors placeholder:text-gunmetal/40 focus:border-olive"
-              />
-
-              <button
-                type="submit"
-                className="flex h-12 w-full items-center justify-center bg-olive font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-bone transition-colors hover:bg-olive/90"
-              >
-                Subscribe
-              </button>
-            </form>
+            <NewsletterForm />
           </div>
         </div>
 

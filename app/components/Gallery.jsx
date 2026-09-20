@@ -4,13 +4,13 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import work1 from "../assets/image10.jpeg";
-import work2 from "../assets/image11.jpg";
-import work3 from "../assets/image5.jpeg";
-import work4 from "../assets/image7.jpeg";
-import work5 from "../assets/image8.jpeg";
-import work6 from "../assets/image9.jpeg";
-import work7 from "../assets/image6.jpeg";
+import work1 from "../assets-compressed/image10.jpeg";
+import work2 from "../assets-compressed/image11.jpg";
+import work3 from "../assets-compressed/image5.jpeg";
+import work4 from "../assets-compressed/image7.jpeg";
+import work5 from "../assets-compressed/image8.jpeg";
+import work6 from "../assets-compressed/image9.jpeg";
+import work7 from "../assets-compressed/image6.jpeg";
 
 gsap.registerPlugin(ScrollTrigger);
 

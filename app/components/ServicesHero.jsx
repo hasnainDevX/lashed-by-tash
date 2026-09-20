@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import logo from "../assets/tlogo2.png";
+import logo from "../assets-compressed/tlogo2.png";
 import CircularText from "./CircularText";
 import MobileNav from "./MobileNav";
 
-import heroImg1 from "../assets/image7.jpeg";
-import heroImg2 from "../assets/image8.jpeg";
-import heroImg3 from "../assets/image9.jpeg";
+import heroImg1 from "../assets-compressed/image7.jpeg";
+import heroImg2 from "../assets-compressed/image8.jpeg";
+import heroImg3 from "../assets-compressed/image9.jpeg";
 
 const heroImages = [
   { src: heroImg1, position: "center", alt: "Eyelash extension styling example" },

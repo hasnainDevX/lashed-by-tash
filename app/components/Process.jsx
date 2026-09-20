@@ -1,4 +1,4 @@
-import lashesIcon from "../assets/lashes.png";
+import lashesIcon from "../assets-compressed/lashes.png";
 
 const steps = [
   {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import bgImage from "../assets/image4.jpeg";
-import logo from "../assets/tlogo2.png";
+import bgImage from "../assets-compressed/image4.jpeg";
+import logo from "../assets-compressed/tlogo2.png";
 import CircularText from "./CircularText";
 import MobileNav from "./MobileNav";
 

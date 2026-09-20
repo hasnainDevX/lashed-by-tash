@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import Link from "next/link";
 import Image from "next/image";
-import logo from "../assets/tlogo2.png";
+import logo from "../assets-compressed/tlogo2.png";
 import { StarIcon } from "lucide-react";
 
 const links = [

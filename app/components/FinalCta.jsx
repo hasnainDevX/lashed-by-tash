@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import ctaImage from "../assets/image11.jpg";
+import ctaImage from "../assets-compressed/image11.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 

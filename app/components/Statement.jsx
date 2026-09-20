@@ -2,8 +2,8 @@ import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { BadgeCheck } from 'lucide-react'
-import portrait from '../assets/image10.jpeg'
-import logo from "../assets/tlogo.png"
+import portrait from '../assets-compressed/image10.jpeg'
+import logo from "../assets-compressed/tlogo.png"
 
 const standards = [
   'Certified & award-nominated lash artist',

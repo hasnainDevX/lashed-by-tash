@@ -4,9 +4,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import Link from "next/link";
-import photo1 from "../assets/image2.jpeg";
-import photo2 from "../assets/image3.jpeg";
-import photo3 from "../assets/image4.jpeg";
+import photo1 from "../assets-compressed/image2.jpeg";
+import photo2 from "../assets-compressed/image3.jpeg";
+import photo3 from "../assets-compressed/image4.jpeg";
 import CircularText from "./CircularText";
 
 gsap.registerPlugin(ScrollTrigger);

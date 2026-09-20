@@ -4,9 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import photoMain from "../assets/image2.jpeg";
-import lashes from "../assets/lashes.png";
-import photoSecondary from "../assets/image3.jpeg";
+import photoMain from "../assets-compressed/image2.jpeg";
+import lashes from "../assets-compressed/lashes.png";
+import photoSecondary from "../assets-compressed/image3.jpeg";
 
 gsap.registerPlugin(ScrollTrigger);
 

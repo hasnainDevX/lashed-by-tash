@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { InfiniteMovingCards, testimonialItems } from "./InfineMovingCards";
-import review from "../assets/reviewelem.png";
-import lashes from "../assets/lashes.png";
+import review from "../assets-compressed/reviewelem.png";
+import lashes from "../assets-compressed/lashes.png";
 
 // Two rows of the same review data, moving in opposite directions.
 const TestimonialsMarquee = () => {

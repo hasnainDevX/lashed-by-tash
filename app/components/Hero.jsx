@@ -1,19 +1,16 @@
 "use client";
-
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import side3 from "../assets/image7.jpeg";
-import side1 from "../assets/image9.jpeg";
-import logo from "../assets/tlogo2.png";
+import logo from "../assets-compressed/tlogo2.png";
 import CircularText from "./CircularText";
 import MobileNav from "./MobileNav";
 
-import heroImg1 from "../assets/image13.jpg";
-import heroImg2 from "../assets/image3.jpeg";
-import heroImg3 from "../assets/image4.jpeg";
+import heroImg1 from "../assets-compressed/image13.jpg";
+import heroImg2 from "../assets-compressed/image3.jpeg";
+import heroImg3 from "../assets-compressed/image4.jpeg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,39 +33,9 @@ const navLinks = [
 const Hero = () => {
   const [activeImage, setActiveImage] = useState(0);
   const sectionRef = useRef(null);
-  const leftRef = useRef(null);
-  const rightRef = useRef(null);
   const centerRef = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.to(leftRef.current, {
-        x: -50,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 1,
-        },
-      });
-      gsap.to(rightRef.current, {
-        x: 50,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 1,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  useEffect(() => {
-    // background image carousel, loops forever, doesnt stop
     const interval = setInterval(() => {
       setActiveImage((i) => (i + 1) % heroImages.length);
     }, SLIDE_DURATION_MS);
@@ -76,7 +43,6 @@ const Hero = () => {
   }, []);
 
   useEffect(() => {
-    // fades the wordmark, tagline and cta in one after another on load, kept subtle on purpose
     const ctx = gsap.context(() => {
       gsap.from(centerRef.current.children, {
         opacity: 0,
@@ -193,30 +159,6 @@ const Hero = () => {
         <p className="font-sans text-[10px] uppercase tracking-[0.15em] text-bone">
           Award-nominated · Trusted by 400+ clients in Steinbach, MB
         </p>
-      </div>
-
-      <div
-        ref={leftRef}
-        className="absolute left-2 top-[50%] z-2 hidden -translate-y-1/2 flex-col gap-4 md:left-10 md:flex"
-      >
-        <Image
-          src={side1}
-          alt="Eyelash extension close-up sample"
-          loading="lazy"
-          className="h-24 w-24 object-cover shadow-lg md:h-28 md:w-28"
-        />
-      </div>
-
-      <div
-        ref={rightRef}
-        className="absolute right-2 top-[50%] z-2 hidden -translate-y-1/2 flex-col gap-4 md:right-10 md:flex"
-      >
-        <Image
-          src={side3}
-          alt="Volume lash extension close-up sample"
-          loading="lazy"
-          className="h-24 w-24 object-cover shadow-lg md:h-28 md:w-28"
-        />
       </div>
 
       <CircularText className="absolute md:hidden block bottom-14 right-4 z-2 md:bottom-0 md:top-auto" />
