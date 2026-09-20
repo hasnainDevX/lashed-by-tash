@@ -6,12 +6,12 @@ import Script from "next/script";
 const generalSans = localFont({
   src: [
     {
-      path: "./assets/fonts/GeneralSans-Regular.woff2",
+      path: "../public/fonts/GeneralSans-Regular.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "./assets/fonts/GeneralSans-Medium.woff2",
+      path: "../public/fonts/GeneralSans-Medium.woff2",
       weight: "500",
       style: "normal",
     },
