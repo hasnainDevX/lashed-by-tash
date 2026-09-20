@@ -52,3 +52,17 @@ html {
     transform: translate(calc(-50% - 0.5rem));
   }
 }
+
+@keyframes circular-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-circular-spin {
+  animation-name: circular-spin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
