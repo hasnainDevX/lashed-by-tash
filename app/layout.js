@@ -29,12 +29,41 @@ const cormorant = Cormorant({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://lashed-by-tash.vercel.app"),
+  metadataBase: new URL("https://lashedbytash.ca"),
+
   title: "Lashed by Tash | Certified Lash Extensions in Steinbach, MB",
+
   description:
     "Award-nominated, certified lash artist in Steinbach, MB. Classic, Wet Set, and YY full sets — trusted by 400+ clients.",
+
   icons: {
     icon: "/favicon.svg",
+  },
+
+  openGraph: {
+    title: "Lashed by Tash | Certified Lash Extensions in Steinbach, MB",
+    description:
+      "Award-nominated, certified lash artist in Steinbach, MB. Classic, Wet Set, and YY full sets — trusted by 400+ clients.",
+    url: "https://lashedbytash.ca",
+    siteName: "Lashed by Tash",
+    images: [
+      {
+        url: "/ogimage.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Lashed by Tash - Certified Lash Artist",
+      },
+    ],
+    locale: "en_CA",
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Lashed by Tash | Certified Lash Extensions in Steinbach, MB",
+    description:
+      "Award-nominated, certified lash artist in Steinbach, MB.",
+    images: ["/ogimage.jpeg"],
   },
 };
 
@@ -46,6 +75,7 @@ export default function RootLayout({ children }) {
     >
       <body suppressHydrationWarning>
         {children}
+
         <Script
           src="https://elfsightcdn.com/platform.js"
           strategy="lazyOnload"
