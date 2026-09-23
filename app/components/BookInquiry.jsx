@@ -1,7 +1,8 @@
 "use client";
-
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
+import emailjs from "@emailjs/browser";
+import Toast from "./toast";
 
 const serviceOptions = [
   "Classic",
@@ -13,8 +14,11 @@ const serviceOptions = [
 
 const BookingInquiry = () => {
   const searchParams = useSearchParams();
+  const formRef = useRef(null);
   const [selectedServices, setSelectedServices] = useState([]);
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     const preselected = searchParams.get("set");
@@ -31,16 +35,31 @@ const BookingInquiry = () => {
     );
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSending(true);
+    setError(false);
+
+    try {
+      await emailjs.sendForm(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+        formRef.current,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+      );
+      setSubmitted(true);
+    } catch (err) {
+      console.error("EmailJS send failed:", err);
+      setError(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
     <section className="relative min-h-screen w-full overflow-hidden">
       <video
         src="/videos/work3.mp4"
-        // poster="..."
         autoPlay
         loop
         muted
@@ -81,10 +100,10 @@ const BookingInquiry = () => {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="mt-12 space-y-8">
+            <form ref={formRef} onSubmit={handleSubmit} className="mt-12 space-y-8">
               <div className="grid gap-8 md:grid-cols-2">
-                <FieldInput label="First Name" required id="firstName" />
-                <FieldInput label="Last Name" required id="lastName" />
+                <FieldInput label="First Name" required id="first_name" />
+                <FieldInput label="Last Name" required id="last_name" />
               </div>
 
               <div className="grid gap-8 md:grid-cols-2">
@@ -112,6 +131,10 @@ const BookingInquiry = () => {
                     </label>
                   ))}
                 </div>
+                {/* Hidden field so EmailJS's sendForm (reads the native form via
+                    FormData) actually sees the checkbox selections — the
+                    checkboxes themselves have no name, they only drive React state */}
+                <input type="hidden" name="services" value={selectedServices.join(", ") || "None selected"} />
               </div>
 
               <FieldInput label="Preferred Date" type="date" id="date" />
@@ -137,9 +160,10 @@ const BookingInquiry = () => {
 
               <button
                 type="submit"
-                className="w-full border border-olive bg-olive py-4 font-sans text-sm uppercase tracking-[0.2em] text-bone transition-colors duration-300 hover:bg-bone hover:text-olive"
+                disabled={sending}
+                className="w-full border border-olive bg-olive py-4 font-sans text-sm uppercase tracking-[0.2em] text-bone transition-colors duration-300 hover:bg-bone hover:text-olive disabled:opacity-60"
               >
-                Send Inquiry
+                {sending ? "Sending..." : "Send Inquiry"}
               </button>
 
               <p className="text-center font-sans text-xs leading-relaxed text-gunmetal/40">
@@ -150,6 +174,12 @@ const BookingInquiry = () => {
           )}
         </div>
       </div>
+
+      <Toast
+        message="Something went wrong sending your inquiry — please try again, or reach out on Instagram directly."
+        show={error}
+        onDismiss={() => setError(false)}
+      />
     </section>
   );
 };

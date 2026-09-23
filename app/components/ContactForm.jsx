@@ -1,6 +1,7 @@
 "use client";
-
-import { useState } from "react";
+import { useState, useRef } from "react";
+import emailjs from "@emailjs/browser";
+import Toast from "./toast";
 
 const InstagramIcon = ({ className }) => (
   <svg
@@ -19,12 +20,30 @@ const InstagramIcon = ({ className }) => (
 );
 
 const ContactForm = () => {
+  const formRef = useRef(null);
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Same as BookingInquiry — no backend wired yet, just local state.
-    setSubmitted(true);
+    setSending(true);
+    setError(false);
+
+    try {
+      await emailjs.sendForm(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+        process.env.NEXT_PUBLIC_EMAILJS_CONTACT_TEMPLATE_ID,
+        formRef.current,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+      );
+      setSubmitted(true);
+    } catch (err) {
+      console.error("EmailJS send failed:", err);
+      setError(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -47,7 +66,6 @@ const ContactForm = () => {
         </div>
 
         <div id="contact-form" className="mt-12 grid gap-0 border border-gunmetal/30 md:grid-cols-5">
-          {/* Form column */}
           <div className="bg-bone px-6 py-10 md:col-span-3 md:px-12 md:py-14">
             {submitted ? (
               <div className="border border-olive/30 bg-olive/5 px-6 py-10 text-center">
@@ -59,7 +77,7 @@ const ContactForm = () => {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-7">
+              <form ref={formRef} onSubmit={handleSubmit} className="space-y-7">
                 <div>
                   <label
                     htmlFor="contact-name"
@@ -110,15 +128,15 @@ const ContactForm = () => {
 
                 <button
                   type="submit"
-                  className="border border-olive bg-olive px-10 py-3 font-sans text-sm uppercase tracking-[0.2em] text-bone transition-colors duration-300 hover:bg-bone hover:text-olive"
+                  disabled={sending}
+                  className="border border-olive bg-olive px-10 py-3 font-sans text-sm uppercase tracking-[0.2em] text-bone transition-colors duration-300 hover:bg-bone hover:text-olive disabled:opacity-60"
                 >
-                  Send Message
+                  {sending ? "Sending..." : "Send Message"}
                 </button>
               </form>
             )}
           </div>
 
-          {/* Availability / info column */}
           <div
             className="bg-bone px-6 py-10 md:col-span-2 md:px-10 md:py-14 border-l border-gunmetal/30"
             style={{
@@ -174,6 +192,12 @@ const ContactForm = () => {
           </div>
         </div>
       </div>
+
+      <Toast
+        message="Something went wrong sending your message — please try again, or reach out on Instagram directly."
+        show={error}
+        onDismiss={() => setError(false)}
+      />
     </section>
   );
 };
