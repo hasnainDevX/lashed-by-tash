@@ -144,7 +144,11 @@ const Footer = () => {
         />
 
         <div className="flex gap-3 justify-between border-olive/15 pt-6 font-sans text-[10px] uppercase tracking-[0.12em] text-gunmetal/45 sm:flex-row sm:items-center sm:justify-between">
-          <Link target="_blank" href="/hasnainwebstudio.com" className="flex-1">
+          <Link
+            target="_blank"
+            href="https://hasnainwebstudio.com"
+            className="flex-1"
+          >
             Site Credit
           </Link>
 
