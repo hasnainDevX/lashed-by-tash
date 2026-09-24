@@ -1,9 +1,9 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import classicImg from "../assets-compressed/image6.jpeg";
-import wetSetImg from "../assets-compressed/image7.jpeg";
-import yyImg from "../assets-compressed/image8.jpeg";
+import classicImg from "../assets-compressed/classic.jpeg";
+import wetSetImg from "../assets-compressed/wetset.jpeg";
+import yyImg from "../assets-compressed/yyset.jpeg";
 
 const services = [
   {
