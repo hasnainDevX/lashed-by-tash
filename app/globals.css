@@ -66,3 +66,17 @@ html {
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
+
+@keyframes videoFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-video-fade {
+  animation: videoFade 0.8s ease-in-out;
+}

@@ -16,7 +16,7 @@ const faqs = [
   {
     question: "How long does a full set take?",
     answer:
-      "A full set takes about an hour. YY and volume sets can run slightly longer depending on the look.",
+      "Full sets are booked for an hour, no matter the style. Fills run slightly less than an hour.",
   },
   {
     question: "What happens at my first appointment?",
@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     question: "How do I pay?",
-    answer: "Cash or e-transfer, whichever works best for you.",
+    answer: "Cash, card, or e-transfer — whichever works best for you.",
   },
 ];
 

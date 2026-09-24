@@ -131,9 +131,6 @@ const BookingInquiry = () => {
                     </label>
                   ))}
                 </div>
-                {/* Hidden field so EmailJS's sendForm (reads the native form via
-                    FormData) actually sees the checkbox selections — the
-                    checkboxes themselves have no name, they only drive React state */}
                 <input type="hidden" name="services" value={selectedServices.join(", ") || "None selected"} />
               </div>
 
@@ -167,8 +164,8 @@ const BookingInquiry = () => {
               </button>
 
               <p className="text-center font-sans text-xs leading-relaxed text-gunmetal/40">
-                Cash and e-transfer accepted. No-shows and late cancellations
-                are charged a $30 fee before rescheduling.
+                Cash, card, and e-transfer accepted. No-shows and late
+                cancellations are charged a $30 fee before rescheduling.
               </p>
             </form>
           )}

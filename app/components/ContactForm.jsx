@@ -170,7 +170,7 @@ const ContactForm = () => {
                   Payment
                 </p>
                 <p className="mt-1 font-sans text-sm text-gunmetal">
-                  Cash &amp; e-transfer accepted
+                  Cash, card &amp; e-transfer accepted
                 </p>
               </div>
 

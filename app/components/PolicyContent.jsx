@@ -42,7 +42,7 @@ const termsSections = [
   {
     heading: "Payment",
     body: [
-      "We currently accept cash or e-transfer only.",
+      "We currently accept cash, card, or e-transfer.",
     ],
   },
   {
@@ -123,7 +123,6 @@ const PolicyContent = () => {
     <section className="w-full bg-bone px-6 py-20 md:px-12 md:py-28">
       <div className="mx-auto max-w-3xl">
 
-        {/* Terms of Service */}
         <div className="mb-16">
           <h2 className="font-serif text-3xl font-light uppercase tracking-wide text-gunmetal md:text-4xl">
             Terms of Service
@@ -139,10 +138,8 @@ const PolicyContent = () => {
           />
         ))}
 
-        {/* Divider */}
         <div className="my-20 h-px w-full bg-gunmetal/15" />
 
-        {/* Website Use Policy */}
         <div className="mb-16">
           <h2 className="font-serif text-3xl font-light uppercase tracking-wide text-gunmetal md:text-4xl">
             Website Use Policy
@@ -158,7 +155,6 @@ const PolicyContent = () => {
           />
         ))}
 
-        {/* Contact */}
         <div className="mt-16 border-t border-gunmetal/15 pt-8">
           <p className="font-sans text-sm leading-relaxed text-gunmetal/70">
             Questions about these terms or this policy? Contact us at{" "}
