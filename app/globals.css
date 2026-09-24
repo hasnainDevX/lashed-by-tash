@@ -6,7 +6,7 @@ html, body {
 
 @theme {
   --color-gunmetal: #141C19;
-  --color-olive: #5C6B2E;
+  --color-olive: #2B4520;
   --color-gold: #A88B3F;
   --color-bone: #FAF9F5;
   --font-sans: var(--font-general-sans), sans-serif;
@@ -15,7 +15,7 @@ html, body {
 
 html {
   scrollbar-width: thin;
-  scrollbar-color: #5C6B2E #141C19;
+  scrollbar-color: #2B4520 #141C19;
 }
 
 ::-webkit-scrollbar {
@@ -27,7 +27,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #5C6B2E;
+  background-color: #2B4520;
   border: 2px solid #141C19;
 }
 
