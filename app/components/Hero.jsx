@@ -106,7 +106,7 @@ const Hero = () => {
         <div className="z-2 flex justify-center my-4">
           <Link
             href="/booking"
-            className=" border border-white px-6 py-3 font-sans text-sm uppercase tracking-[0.2em] text-white transition-colors duration-300 bg-olive hover:bg-white hover:text-olive"
+            className=" border px-6 py-3 font-sans text-sm uppercase tracking-[0.2em] text-olive transition-colors duration-300 bg-white border-olive hover:text-white hover:bg-olive"
           >
             Book My Appointment
           </Link>

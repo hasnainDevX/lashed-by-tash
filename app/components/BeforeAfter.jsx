@@ -6,7 +6,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import beforeImg from "../assets-compressed/before.png";
+import beforeImg from "../assets-compressed/before3.png";
 import afterImg from "../assets-compressed/after.png";
 import lashes from "../assets-compressed/lashes.png";
 import heart from "../assets-compressed/heartelem.png"
