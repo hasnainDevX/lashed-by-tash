@@ -76,6 +76,23 @@ export default function RootLayout({ children }) {
       <body suppressHydrationWarning>
         {children}
 
+        {/* Google Analytics */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-EH9078D464"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', 'G-EH9078D464');
+          `}
+        </Script>
+
+        {/* Elfsight */}
         <Script
           src="https://elfsightcdn.com/platform.js"
           strategy="lazyOnload"
