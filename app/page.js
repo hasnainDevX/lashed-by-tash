@@ -4,18 +4,22 @@ import Marquee from "./components/Marquee";
 import Services from "./components/Services";
 
 export const metadata = {
-  title: "Lashed by Tash | Certified Lash Extensions in Steinbach, MB",
+  title: "Lashed by Tash | Lash Artist in Steinbach, Manitoba",
+
   description:
-    "Award-nominated, certified lash artist in Steinbach, MB. Classic, Wet Set, and YY full sets — trusted by 400+ clients. Book your appointment today.",
+    "Award-nominated lash artist in Steinbach, Manitoba, specializing in Classic, Wet Set, and YY lash extensions. Trusted by 400+ clients. Book with Lashed by Tash.",
+
   alternates: {
-    canonical: "/",
+    canonical: "https://www.lashedbytash.ca/",
   },
+
   openGraph: {
-    title: "Lashed by Tash | Certified Lash Extensions in Steinbach, MB",
+    title: "Lashed by Tash | Lash Artist in Steinbach, Manitoba",
     description:
-      "Award-nominated, certified lash artist in Steinbach, MB. Trusted by 400+ clients.",
-    url: "/",
+      "Award-nominated lash artist in Steinbach, Manitoba, specializing in Classic, Wet Set, and YY lash extensions. Trusted by 400+ clients.",
+    url: "https://www.lashedbytash.ca/",
     type: "website",
+    siteName: "Lashed by Tash",
   },
 };
 

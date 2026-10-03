@@ -118,7 +118,7 @@ const Hero = () => {
           Trusted by 400+ clients
         </p>
         <p className="font-sans text-xs uppercase tracking-[0.2em] text-bone">
-          Award-nominated certified lash artist
+          Award-nominated lash artist in Steinbach
         </p>
       </div>
 

@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -55,7 +55,7 @@ const MeetTash = () => {
         <div className="relative h-96 w-full overflow-hidden rounded-sm md:h-[420px]">
           <Image
             src={photo1}
-            alt="Tash at work"
+            alt="Tash applying lash extensions in her Steinbach studio"
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover object-top transition-transform duration-500 ease-out hover:scale-110"
@@ -65,7 +65,7 @@ const MeetTash = () => {
         <div className="relative md:block hidden h-80 w-full overflow-hidden rounded-sm md:h-[420px]">
           <Image
             src={photo2}
-            alt="Tash, lash artist"
+            alt="Tash, certified lash artist in Steinbach, Manitoba"
             fill
             sizes="33vw"
             className="object-cover transition-transform duration-500 ease-out hover:scale-110"
@@ -74,7 +74,7 @@ const MeetTash = () => {
         <div className="relative md:block hidden h-80 w-full overflow-hidden rounded-sm md:h-[420px]">
           <Image
             src={photo3}
-            alt="Lash artistry detail"
+            alt="Lash extension application by Lashed by Tash"
             fill
             sizes="33vw"
             className="object-cover transition-transform duration-500 ease-out hover:scale-110"
