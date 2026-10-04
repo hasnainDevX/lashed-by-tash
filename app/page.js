@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
 import Services from "./components/Services";
+import LocalBusinessSchema from "./components/LocalBusinessSchema";
 
 export const metadata = {
   title: "Lashed by Tash | Lash Artist in Steinbach, Manitoba",
@@ -30,8 +31,8 @@ export const metadata = {
 // pushes it below the fold on first paint anyway.
 const MeetTash = dynamic(() => import("./components/MeetTash"));
 const Gallery = dynamic(() => import("./components/Gallery"));
-const TestimonialsMarquee = dynamic(() =>
-  import("./components/TestimonialsMarquee")
+const TestimonialsMarquee = dynamic(
+  () => import("./components/TestimonialsMarquee"),
 );
 const BeforeAfter = dynamic(() => import("./components/BeforeAfter"));
 const FAQ = dynamic(() => import("./components/FAQ"));
@@ -42,6 +43,7 @@ const Footer = dynamic(() => import("./components/Footer"));
 export default function Home() {
   return (
     <>
+      <LocalBusinessSchema />
       <Hero />
       <Marquee />
       <MeetTash />
