@@ -105,8 +105,10 @@ const Hero = () => {
         </p>
         <div className="z-2 flex justify-center my-4">
           <Link
-            href="/booking"
-            className=" border border-white px-6 py-3 font-sans text-sm uppercase tracking-[0.2em] text-white transition-colors duration-300 bg-olive hover:bg-white hover:text-olive"
+            href="https://squareup.com/appointments/book/L5QH87VRXCFW4"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border border-white px-6 py-3 font-sans text-sm uppercase tracking-[0.2em] text-white transition-colors duration-300 bg-olive hover:bg-white hover:text-olive"
           >
             Book My Appointment
           </Link>

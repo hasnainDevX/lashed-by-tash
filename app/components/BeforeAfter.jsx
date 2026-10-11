@@ -9,7 +9,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import beforeImg from "../assets-compressed/before3.png";
 import afterImg from "../assets-compressed/after.png";
 import lashes from "../assets-compressed/lashes.png";
-import heart from "../assets-compressed/heartelem.png"
+import heart from "../assets-compressed/heartelem.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,7 +27,10 @@ const BeforeAfter = () => {
   const updatePosition = useCallback((clientX) => {
     if (!cachedRect.current || clientX == null) return;
     const x = clientX - cachedRect.current.left;
-    const pct = Math.min(100, Math.max(0, (x / cachedRect.current.width) * 100));
+    const pct = Math.min(
+      100,
+      Math.max(0, (x / cachedRect.current.width) * 100),
+    );
     setPosition(pct);
   }, []);
 
@@ -68,7 +71,10 @@ const BeforeAfter = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-bone py-20 md:py-28">
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden bg-bone py-20 md:py-28"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -92,7 +98,10 @@ const BeforeAfter = () => {
       />
 
       <div className="relative mx-auto max-w-6xl px-6 text-center">
-        <h2 ref={headingRef} className="font-serif font-light leading-[1.05] text-gunmetal uppercase">
+        <h2
+          ref={headingRef}
+          className="font-serif font-light leading-[1.05] text-gunmetal uppercase"
+        >
           <span className="block text-4xl md:text-6xl">The Hour That</span>
           <span className="block text-4xl uppercase tracking-wide md:text-6xl">
             Changes Everything
@@ -161,9 +170,14 @@ const BeforeAfter = () => {
         </div>
       </div>
 
-      <div ref={ctaRef} className="relative z-2 flex justify-center mt-12 md:mt-16">
+      <div
+        ref={ctaRef}
+        className="relative z-2 flex justify-center mt-12 md:mt-16"
+      >
         <Link
-          href="/booking"
+          href="https://squareup.com/appointments/book/L5QH87VRXCFW4"
+          target="_blank"
+          rel="noopener noreferrer"
           className="border border-gunmetal px-6 py-3 font-sans text-sm uppercase tracking-[0.2em] text-white transition-colors duration-300 bg-olive hover:bg-white hover:text-olive"
         >
           Book Your Appointment

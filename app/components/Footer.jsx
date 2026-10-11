@@ -106,7 +106,9 @@ const Footer = () => {
               </p>
 
               <Link
-                href="/booking"
+                href="https://squareup.com/appointments/book/L5QH87VRXCFW4"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-olive transition-colors hover:text-[#A88B3F]"
               >
                 Book an appointment

@@ -1,16 +1,16 @@
-import React from 'react'
-import Link from 'next/link'
-import Image from 'next/image'
-import { BadgeCheck } from 'lucide-react'
-import portrait from '../assets-compressed/image10.jpeg'
-import logo from "../assets-compressed/tlogo.png"
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { BadgeCheck } from "lucide-react";
+import portrait from "../assets-compressed/image10.jpeg";
+import logo from "../assets-compressed/tlogo.png";
 
 const standards = [
-  'Certified & award-nominated lash artist',
-  'Every set custom-mapped to your eye shape and lash line',
-  '40%+ retention required before any fill, no shortcuts',
-  'Patch test available on request for first-time clients',
-]
+  "Certified & award-nominated lash artist",
+  "Every set custom-mapped to your eye shape and lash line",
+  "40%+ retention required before any fill, no shortcuts",
+  "Patch test available on request for first-time clients",
+];
 
 const Statement = () => {
   return (
@@ -50,7 +50,10 @@ const Statement = () => {
           <ul className="flex flex-col gap-4 font-sans text-sm leading-relaxed text-gunmetal md:text-base">
             {standards.map((item) => (
               <li key={item} className="flex items-start gap-3">
-                <BadgeCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-olive" strokeWidth={1.5} />
+                <BadgeCheck
+                  className="mt-0.5 h-5 w-5 flex-shrink-0 text-olive"
+                  strokeWidth={1.5}
+                />
                 <span>{item}</span>
               </li>
             ))}
@@ -58,7 +61,9 @@ const Statement = () => {
 
           <div>
             <Link
-              href="/booking"
+              href="https://squareup.com/appointments/book/L5QH87VRXCFW4"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block border border-gunmetal bg-olive px-6 py-3 font-sans text-sm uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-white hover:text-olive"
             >
               Book Your Consultation
@@ -67,7 +72,7 @@ const Statement = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Statement
+export default Statement;

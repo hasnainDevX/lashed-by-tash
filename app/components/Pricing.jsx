@@ -6,7 +6,7 @@ import yyImg from "../assets-compressed/yyset.jpeg";
 import heart from "../assets-compressed/heartelem.png";
 import lashes from "../assets-compressed/lashes.png";
 
-const BOOKING_PATH = "/booking";
+const BOOKING_PATH = "https://squareup.com/appointments/book/L5QH87VRXCFW4";
 
 const TIERS = [
   {

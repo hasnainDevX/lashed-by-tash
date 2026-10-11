@@ -55,7 +55,9 @@ const TestimonialsMarquee = () => {
       {/* cta */}
       <div className="flex justify-center mt-14 md:mt-16 relative z-2">
         <Link
-          href="/booking"
+          href="https://squareup.com/appointments/book/L5QH87VRXCFW4"
+          target="_blank"
+          rel="noopener noreferrer"
           className="border border-gunmetal px-6 py-3 font-sans text-sm uppercase tracking-[0.2em] text-white transition-colors duration-300 bg-olive hover:bg-white hover:text-olive"
         >
           Take Me to Booking

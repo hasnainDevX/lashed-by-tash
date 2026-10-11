@@ -83,16 +83,16 @@ const AboutIntro = () => {
             <p>
               Lash artistry found me almost by accident — what started as
               curiosity became the thing I can&apos;t imagine my days without.
-              Every set starts with your eye shape, your lifestyle, and how
-              much upkeep you actually want, mapped by hand rather than
-              picked off a shelf.
+              Every set starts with your eye shape, your lifestyle, and how much
+              upkeep you actually want, mapped by hand rather than picked off a
+              shelf.
             </p>
             <p>
               I&apos;m an award-nominated certified lash artist, trusted by more
               than 400 clients across Steinbach and the surrounding area. The
-              goal is always the same: perfect lashes, without the daily
-              effort, so you wake up already looking like yourself — just a
-              little more polished.
+              goal is always the same: perfect lashes, without the daily effort,
+              so you wake up already looking like yourself — just a little more
+              polished.
             </p>
           </div>
 
@@ -114,10 +114,12 @@ const AboutIntro = () => {
 
           <div className="mt-10">
             <Link
-              href="/booking"
-              className="inline-block border border-gunmetal bg-olive px-6 py-3 font-sans text-sm uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-white hover:text-olive"
+              href="https://squareup.com/appointments/book/L5QH87VRXCFW4"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-white px-6 py-3 font-sans text-sm uppercase tracking-[0.2em] text-white transition-colors duration-300 bg-olive hover:bg-white hover:text-olive"
             >
-              Book Your Appointment
+              Book My Appointment
             </Link>
           </div>
         </div>
